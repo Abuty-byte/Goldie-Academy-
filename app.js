@@ -70,8 +70,11 @@ function startLearning() {
 
 function goHome() {
     localStorage.removeItem("goldieCurrentPage");
+    localStorage.removeItem("goldieCurrentWeek");
+    localStorage.removeItem("goldieCurrentDay");
+
     main.innerHTML = homeContent;
-} 
+}
 
 function openCourse(course) {
     localStorage.setItem("goldieCurrentPage", course);
@@ -145,12 +148,36 @@ function renderDashboard() {
 
 function openWeek(index) {
     localStorage.setItem("goldieCurrentPage", "ai");
-    localStorage.setItem("goldieCurrentWeek", index);
+    localStorage.setItem("goldieCurrentWeek", String(index));
+    localStorage.removeItem("goldieCurrentDay");
 
     const firstDay = index * 7 + 1;
 
     main.innerHTML = `
-        <!-- KEEP YOUR EXISTING openWeek HTML HERE -->
+        <section class="dashboard">
+            <button class="back-btn" onclick="renderDashboard()">
+                ← CURRICULUM
+            </button>
+
+            <p class="eyebrow">AI MASTERY / WEEK ${index + 1}</p>
+            <h1>${weeks[index]}</h1>
+            <p class="intro">Seven days of learning and practice.</p>
+
+            <div class="day-list">
+                ${Array.from({ length: 7 }, (_, i) => {
+                    const day = firstDay + i;
+                    const done = progress[day];
+
+                    return `
+                        <button class="day-card"
+                            onclick="openDay(${day}, ${index})">
+                            <span>DAY ${day}</span>
+                            <strong>${done ? "COMPLETED ✓" : "OPEN LESSON →"}</strong>
+                        </button>
+                    `;
+                }).join("")}
+            </div>
+        </section>
     `;
 }
 
@@ -284,29 +311,28 @@ function completeDay(day, week) {
         return;
     }
 
-    progress[day] = true;
-    saveProgress();
-    openDay(day, week);
-}
-function restoreLastPage() {
+    
+    function restoreLastPage() {
     const savedPage = localStorage.getItem("goldieCurrentPage");
+    const savedDay = localStorage.getItem("goldieCurrentDay");
+    const savedWeek = localStorage.getItem("goldieCurrentWeek");
 
     if (savedPage === "ai") {
-        const savedDay = localStorage.getItem("goldieCurrentDay");
-        const savedWeek = localStorage.getItem("goldieCurrentWeek");
 
         if (savedDay !== null && savedWeek !== null) {
             openDay(Number(savedDay), Number(savedWeek));
+
         } else if (savedWeek !== null) {
             openWeek(Number(savedWeek));
+
         } else {
             renderDashboard();
         }
+
     } else if (savedPage === "cyber") {
         renderComingSoon();
-
-  }
-}
+    }
+    }
 
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", restoreLastPage);
