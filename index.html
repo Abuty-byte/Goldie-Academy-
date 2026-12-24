@@ -5,73 +5,196 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080808">
+
     <title>GOLDIE ACADEMY</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <header class="topbar">
-       
-        <button class="logo-btn" onclick="goHome()">G</button>
-        <div class="brand">GOLDIE <span>ACADEMY</span></div>
-        <button class="menu" aria-label="Menu">☰</button>
+
+        <div class="brand-group">
+            <button
+                class="logo-btn"
+                onclick="goHome()"
+                aria-label="Go to home">
+                G
+            </button>
+
+            <div class="brand">
+                GOLDIE <span>ACADEMY</span>
+                <small>LEARN. BUILD. MASTER.</small>
+            </div>
+        </div>
+
+        <div class="app-status">
+            <span class="status-dot"></span>
+            YOUR JOURNEY
+        </div>
+
     </header>
 
     <main>
+
+        <!-- HOME HERO -->
+
         <section class="hero">
-            <p class="eyebrow">WELCOME TO YOUR NEXT LEVEL</p>
-            <h1>KNOWLEDGE<br>BUILDS <span>POWER.</span></h1>
+
+            <p class="eyebrow">
+                WELCOME TO YOUR NEXT LEVEL
+            </p>
+
+            <h1>
+                KNOWLEDGE<br>
+                BUILDS <span>POWER.</span>
+            </h1>
+
             <p class="intro">
                 Learn. Practice. Build your future.
                 Your journey starts here.
             </p>
-            <button class="primary-btn" onclick="startLearning()">
-                START LEARNING →
+
+            <button
+                class="primary-btn"
+                onclick="startLearning()">
+                START LEARNING <span>→</span>
             </button>
+
+            <div class="hero-stats">
+
+                <div>
+                    <strong>56</strong>
+                    <span>DAYS</span>
+                </div>
+
+                <div>
+                    <strong>08</strong>
+                    <span>WEEKS</span>
+                </div>
+
+                <div>
+                    <strong>02</strong>
+                    <span>PATHS</span>
+                </div>
+
+            </div>
+
         </section>
 
+        <!-- COURSES -->
+
         <section class="courses">
+
             <div class="section-heading">
+
                 <p class="eyebrow">YOUR EDUCATION</p>
+
                 <h2>Explore Courses</h2>
+
+                <p class="section-description">
+                    Choose your learning path and start building
+                    valuable skills.
+                </p>
+
             </div>
 
             <article class="course-card">
-                <div class="course-number">01 / AI</div>
-                <h3>AI MASTERY</h3>
-                <p>Understand artificial intelligence, master AI tools,
-                and build intelligent assistants.</p>
-                <div class="course-footer">
-                    <span>28 DAYS</span>
-                    <button onclick="openCourse('ai')">EXPLORE →</button>
+
+                <div class="course-top">
+                    <span class="course-number">01 / AI</span>
+                    <span class="course-tag">AVAILABLE</span>
                 </div>
+
+                <h3>AI MASTERY</h3>
+
+                <p>
+                    Understand artificial intelligence, master AI tools,
+                    and build intelligent assistants.
+                </p>
+
+                <div class="course-footer">
+
+                    <span>28 DAYS</span>
+
+                    <button onclick="openCourse('ai')">
+                        EXPLORE <span>→</span>
+                    </button>
+
+                </div>
+
             </article>
 
             <article class="course-card">
-                <div class="course-number">02 / CYBER</div>
-                <h3>CYBERSECURITY</h3>
-                <p>Learn digital security, protect your accounts,
-                and understand cybersecurity fundamentals.</p>
-                <div class="course-footer">
-                    <span>28 DAYS</span>
-                    <button onclick="openCourse('cyber')">EXPLORE →</button>
+
+                <div class="course-top">
+                    <span class="course-number">02 / CYBER</span>
+                    <span class="course-tag coming-tag">COMING SOON</span>
                 </div>
+
+                <h3>CYBERSECURITY</h3>
+
+                <p>
+                    Learn digital security, protect your accounts,
+                    and understand cybersecurity fundamentals.
+                </p>
+
+                <div class="course-footer">
+
+                    <span>28 DAYS</span>
+
+                    <button onclick="openCourse('cyber')">
+                        EXPLORE <span>→</span>
+                    </button>
+
+                </div>
+
             </article>
+
         </section>
 
+        <!-- PROGRAM -->
+
         <section class="program">
+
             <p class="eyebrow">YOUR JOURNEY</p>
-            <h2>56 DAYS TO BUILD YOUR SKILLS.</h2>
-            <p>Two learning paths. One focused journey.</p>
+
+            <h2>
+                56 DAYS TO<br>
+                BUILD YOUR <span>SKILLS.</span>
+            </h2>
+
+            <p>
+                Two learning paths. One focused journey.
+                Every day is an opportunity to improve.
+            </p>
+
+            <div class="program-line">
+                <span></span>
+            </div>
+
+            <p class="program-note">
+                BUILT FOR KNOWLEDGE. DESIGNED FOR GROWTH.
+            </p>
+
         </section>
+
     </main>
 
     <footer>
-        <div class="logo">G.</div>
+
+        <div class="footer-logo">G.</div>
+
         <p>GOLDIE ACADEMY © 2026</p>
-        <small>Trade with precision. Learn with purpose.</small>
+
+        <small>
+            Trade with precision. Learn with purpose.
+        </small>
+
     </footer>
 
     <script src="app.js"></script>
+
 </body>
 </html>
