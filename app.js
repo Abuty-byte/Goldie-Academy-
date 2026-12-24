@@ -99,6 +99,7 @@ function goHome() {
     sessionStorage.removeItem("goldieCurrentDay");
 
     main.innerHTML = homeContent;
+    setActiveStudentTab("home");
 }
 
 // ==========================================
