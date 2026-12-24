@@ -853,11 +853,30 @@ footer small {
     outline: 1px solid var(--gold);
 }
 
+
 .student-form input[type="file"] {
+    width: 100%;
+    min-height: 58px;
     padding: 10px;
-    font-size: 11px;
+    background: #202020;
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    color: var(--grey);
+    font-size: 12px;
+    cursor: pointer;
 }
 
+.student-form input[type="file"]::file-selector-button {
+    background: var(--gold);
+    color: #080808;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 15px;
+    margin-right: 12px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+}
 .form-note {
     color: var(--grey);
     font-size: 11px;
