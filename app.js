@@ -795,15 +795,24 @@ function renderStudentProfile() {
 
                 <label>PROFILE PHOTO</label>
 
-                <input
-                    id="profile-photo"
-                    type="file"
-                    accept="image/*"
-                    onchange="uploadStudentPhoto(event)">
+                <div class="photo-upload">
 
-                <p class="form-note">
-                    Choose a photo from your phone gallery.
-                </p>
+    <label for="profile-photo" class="photo-upload-button">
+        📷 CHOOSE PROFILE PHOTO
+    </label>
+
+    <input
+        id="profile-photo"
+        class="photo-file-input"
+        type="file"
+        accept="image/*"
+        onchange="uploadStudentPhoto(event)">
+
+    <p class="photo-upload-note">
+        Select a picture from your gallery.
+    </p>
+
+</div>
 
                 <button
                     class="primary-btn"
