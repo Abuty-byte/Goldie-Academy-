@@ -1007,3 +1007,7 @@ body.light-mode .back-btn {
     }
 
 }
+/* KEEP FOOTER ABOVE BOTTOM NAVIGATION */
+footer {
+    margin-bottom: 90px;
+}
