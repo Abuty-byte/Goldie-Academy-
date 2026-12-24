@@ -1,4 +1,4 @@
-
+ 
 const main = document.querySelector("main");
 const homeContent = main.innerHTML;
 
