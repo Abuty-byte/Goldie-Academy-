@@ -722,9 +722,8 @@ footer small {
 ===================================== */
 
 .student-page {
-    padding-bottom: 110px;
+    padding-bottom: 30px;
 }
-
 .student-page h1 {
     font-size: clamp(32px, 8vw, 48px);
 }
@@ -732,7 +731,7 @@ footer small {
 /* BOTTOM NAVIGATION */
 
 #student-navigation {
-    position: fixed;
+    position: sticky;
     bottom: 0;
     left: 0;
     width: 100%;
@@ -1007,7 +1006,4 @@ body.light-mode .back-btn {
     }
 
 }
-/* PREVENT BOTTOM NAVIGATION FROM COVERING PAGE CONTENT */
-body {
-    padding-bottom: 110px !important;
-}
+
