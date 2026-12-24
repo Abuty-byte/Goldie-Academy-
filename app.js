@@ -1,10 +1,3 @@
- window.addEventListener("DOMContentLoaded", () => {
-  const savedPage = localStorage.getItem("goldieCurrentPage");
-
-  if (savedPage) {
-    openCourse(savedPage);
-  }
-});
 
 const main = document.querySelector("main");
 const homeContent = main.innerHTML;
@@ -309,4 +302,16 @@ function completeDay(day, week) {
     saveProgress();
     openDay(day, week);
 }
+function restoreLastPage() {
+  const savedPage = localStorage.getItem("goldieCurrentPage");
 
+  if (savedPage === "ai" || savedPage === "cyber") {
+    openCourse(savedPage);
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", restoreLastPage);
+} else {
+  restoreLastPage();
+}
