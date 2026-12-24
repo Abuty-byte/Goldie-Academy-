@@ -1,50 +1,591 @@
 
-/* QUIZZES AND PRACTICAL EXERCISES */
+/* =====================================
+   GOLDIE ACADEMY
+   ANDROID-FIRST DESIGN
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --black: #080808;
+    --gold: #d6b46a;
+    --gold-light: #f0d69a;
+    --white: #f5f3ee;
+    --grey: #99958d;
+    --card: #151515;
+    --border: #292929;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* =====================================
+   TOP NAVIGATION
+===================================== */
+
+.topbar {
+    min-height: 76px;
+    padding: 12px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8, 8, 8, 0.96);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-btn {
+    width: 46px;
+    height: 46px;
+    background: var(--gold);
+    color: #080808;
+    border: none;
+    border-radius: 10px;
+    font-size: 29px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand {
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.brand span {
+    color: var(--gold);
+}
+
+.brand small {
+    display: block;
+    color: var(--grey);
+    font-size: 8px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.app-status {
+    color: var(--grey);
+    font-size: 9px;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+}
+
+/* =====================================
+   MAIN LAYOUT
+===================================== */
+
+main {
+    padding: 0 6%;
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    font-weight: bold;
+    margin-bottom: 17px;
+}
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.hero {
+    padding: 75px 0 45px;
+}
+
+h1 {
+    font-size: clamp(39px, 10vw, 65px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin-bottom: 22px;
+}
+
+h1 span,
+.program h2 span {
+    color: var(--gold);
+}
+
+.intro {
+    color: var(--grey);
+    line-height: 1.7;
+    max-width: 350px;
+    font-size: 14px;
+    margin-bottom: 27px;
+}
+
+.primary-btn {
+    background: var(--gold);
+    color: #080808;
+    padding: 16px 22px;
+    border: none;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    min-height: 50px;
+}
+
+.primary-btn:active,
+.course-footer button:active,
+.logo-btn:active {
+    transform: scale(0.97);
+}
+
+.primary-btn span {
+    margin-left: 8px;
+}
+
+/* HERO STATISTICS */
+
+.hero-stats {
+    display: flex;
+    gap: 35px;
+    padding-top: 35px;
+    margin-top: 35px;
+    border-top: 1px solid var(--border);
+}
+
+.hero-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.hero-stats strong {
+    font-size: 25px;
+    color: var(--gold);
+}
+
+.hero-stats span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--grey);
+}
+
+/* =====================================
+   COURSE SECTION
+===================================== */
+
+.courses {
+    padding: 40px 0 60px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    color: var(--grey);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* COURSE CARDS */
+
+.course-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 23px;
+    margin-bottom: 16px;
+    border-radius: 13px;
+    transition: border-color 0.2s ease;
+}
+
+.course-card:active {
+    border-color: var(--gold);
+}
+
+.course-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.course-number {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.course-tag {
+    font-size: 8px;
+    color: var(--gold);
+    border: 1px solid #66552f;
+    padding: 6px 9px;
+    border-radius: 5px;
+    letter-spacing: 1px;
+}
+
+.coming-tag {
+    color: var(--grey);
+    border-color: #444;
+}
+
+.course-card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.course-card p {
+    color: var(--grey);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.course-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    padding-top: 17px;
+    border-top: 1px solid var(--border);
+}
+
+.course-footer span {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.course-footer button {
+    color: var(--gold);
+    background: none;
+    border: none;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    min-height: 40px;
+    padding: 5px;
+}
+
+.course-footer button span {
+    margin-left: 5px;
+}
+
+/* =====================================
+   PROGRAM SECTION
+===================================== */
+
+.program {
+    border-top: 1px solid var(--border);
+    padding: 55px 0;
+}
+
+.program h2 {
+    font-size: 30px;
+    line-height: 1.3;
+    margin-bottom: 18px;
+}
+
+.program > p:not(.eyebrow):not(.program-note) {
+    color: var(--grey);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.program-line {
+    height: 3px;
+    background: #292929;
+    margin: 28px 0 17px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.program-line span {
+    display: block;
+    width: 35%;
+    height: 100%;
+    background: var(--gold);
+}
+
+.program-note {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 35px 6%;
+    text-align: center;
+}
+
+.footer-logo {
+    color: var(--gold);
+    font-size: 30px;
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+footer p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+footer small {
+    color: var(--grey);
+    font-size: 10px;
+}
+
+/* =====================================
+   LEARNING DASHBOARD
+===================================== */
+
+.dashboard {
+    padding: 35px 0 50px;
+    max-width: 650px;
+    margin: auto;
+}
+
+.back-btn {
+    background: #171717;
+    color: var(--gold);
+    border: 1px solid var(--border);
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+    cursor: pointer;
+    min-height: 42px;
+}
+
+.dashboard .intro {
+    margin-bottom: 25px;
+}
+
+.progress-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 25px 0 35px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+}
+
+.progress-info span:last-child {
+    color: var(--gold);
+}
+
+.progress-track {
+    width: 100%;
+    height: 7px;
+    background: #303030;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 10px;
+}
+
+.progress-box > p {
+    color: var(--grey);
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+.dashboard h2 {
+    font-size: 19px;
+    margin: 35px 0 20px;
+}
+
+/* WEEK CARDS */
+
+.week-list {
+    display: grid;
+    gap: 12px;
+}
+
+.week-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 19px;
+}
+
+.week-card h3 {
+    font-size: 15px;
+    margin: 8px 0;
+}
+
+.week-card p {
+    color: var(--grey);
+    font-size: 11px;
+}
+
+.week-card button {
+    background: var(--gold);
+    color: #080808;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 13px;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    min-height: 40px;
+}
+
+/* =====================================
+   DAILY LESSONS
+===================================== */
+
+.day-list {
+    display: grid;
+    gap: 11px;
+}
+
+.day-card {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--white);
+    text-align: left;
+    cursor: pointer;
+    min-height: 58px;
+}
+
+.day-card span {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.day-card strong {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* =====================================
+   QUIZZES AND EXERCISES
+===================================== */
 
 .quiz-card,
 .exercise-card {
     background: var(--card);
-    border: 1px solid #292929;
-    padding: 24px;
-    margin: 20px 0 40px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0 35px;
 }
 
 .quiz-card h3 {
-    font-size: 18px;
+    font-size: 16px;
     line-height: 1.6;
-    margin-bottom: 25px;
+    margin-bottom: 22px;
 }
 
 .quiz-options {
     display: grid;
-    gap: 12px;
-    margin-bottom: 25px;
+    gap: 11px;
+    margin-bottom: 22px;
 }
 
 .quiz-option {
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    padding: 16px;
+    padding: 15px;
     background: #202020;
     border: 1px solid #393939;
+    border-radius: 8px;
     color: var(--white);
     line-height: 1.5;
-    font-size: 14px;
+    font-size: 13px;
     cursor: pointer;
 }
 
 .quiz-option input {
     accent-color: var(--gold);
     margin-top: 4px;
+    flex-shrink: 0;
 }
 
 .correct-answer,
 .wrong-answer {
-    padding: 18px;
-    margin-top: 20px;
+    padding: 17px;
+    margin-top: 18px;
     background: #202020;
     border-left: 3px solid var(--gold);
+    border-radius: 5px;
 }
 
 .correct-answer h3 {
@@ -59,13 +600,13 @@
 .wrong-answer p {
     color: var(--grey);
     line-height: 1.6;
-    font-size: 14px;
+    font-size: 13px;
 }
 
 .exercise-card p {
     color: var(--grey);
     line-height: 1.6;
-    font-size: 14px;
+    font-size: 13px;
     margin-bottom: 15px;
 }
 
@@ -73,220 +614,59 @@
     width: 100%;
     min-height: 150px;
     padding: 15px;
-    margin: 10px 0 20px;
+    margin: 10px 0 18px;
     background: #202020;
     border: 1px solid #393939;
+    border-radius: 8px;
     color: white;
     font-family: Arial, sans-serif;
     font-size: 14px;
+    line-height: 1.6;
     resize: vertical;
+}
+
+.exercise-card textarea:focus {
+    outline: 1px solid var(--gold);
 }
 
 .complete-btn {
     width: 100%;
-    padding: 18px;
+    padding: 17px;
     background: var(--gold);
     color: #080808;
     border: none;
+    border-radius: 9px;
+    font-size: 12px;
     font-weight: bold;
+    letter-spacing: 1px;
     cursor: pointer;
     margin: 10px 0 40px;
+    min-height: 52px;
 }
 
 #exercise-status {
     color: var(--gold);
     margin-top: 12px;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-:root {
-    --black: #080808;
-    --gold: #d6b46a;
-    --white: #f5f3ee;
-    --grey: #99958d;
-    --card: #151515;
-}
-
-body {
-    background: var(--black);
-    color: var(--white);
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-}
-
-.topbar {
-    height: 75px;
-    padding: 0 7%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid #252525;
-}
-
-.logo-btn {
-    width: 48px;
-    height: 48px;
-    background: #D4AF37;
-    color: #000;
-    border: none;
-    border-radius: 10px;
-    font-size: 32px;
-    font-weight: 900;
-    cursor: pointer;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.brand {
-    font-size: 14px;
-    letter-spacing: 3px;
-    font-weight: bold;
-}
-
-.brand span {
-    color: var(--gold);
-}
-
-.menu {
-    background: none;
-    border: none;
-    color: var(--gold);
-    font-size: 25px;
-}
-
-main {
-    padding: 0 7%;
-}
-
-.hero {
-    padding: 90px 0 75px;
-}
-
-.eyebrow {
-    color: var(--gold);
-    font-size: 11px;
-    letter-spacing: 3px;
-    font-weight: bold;
-    margin-bottom: 20px;
-}
-
-h1 {
-    font-size: clamp(42px, 9vw, 76px);
-    line-height: 1.1;
-    letter-spacing: -2px;
-    margin-bottom: 25px;
-}
-
-h1 span {
-    color: var(--gold);
-}
-
-.intro {
-    color: var(--grey);
-    line-height: 1.7;
-    max-width: 350px;
-    margin-bottom: 30px;
-}
-
-.primary-btn {
-    background: var(--gold);
-    color: #080808;
-    padding: 16px 24px;
-    border: none;
-    font-weight: bold;
-    letter-spacing: 1px;
-    cursor: pointer;
-}
-
-.courses {
-    padding: 40px 0 70px;
-}
-
-h2 {
-    font-size: 29px;
-    margin-bottom: 25px;
-}
-
-.course-card {
-    background: var(--card);
-    border: 1px solid #292929;
-    padding: 28px;
-    margin-bottom: 18px;
-    border-radius: 5px;
-}
-
-.course-number {
-    color: var(--gold);
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-bottom: 22px;
-}
-
-.course-card h3 {
-    font-size: 23px;
-    margin-bottom: 12px;
-}
-
-.course-card p,
-.program p {
-    color: var(--grey);
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-.course-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 25px;
-}
-
-.course-footer span {
-    color: var(--gold);
-    font-size: 11px;
-    letter-spacing: 2px;
-}
-
-.course-footer button {
-    color: var(--gold);
-    background: none;
-    border: none;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.program {
-    border-top: 1px solid #292929;
-    padding: 55px 0;
-}
-
-footer {
-    border-top: 1px solid #292929;
-    padding: 35px 7%;
-    text-align: center;
-}
-
-footer p {
     font-size: 12px;
-    letter-spacing: 2px;
-    margin: 12px 0;
 }
 
-footer small {
-    color: var(--grey);
+.lesson-status {
+    color: var(--gold) !important;
+    margin-top: 15px;
 }
+
+/* =====================================
+   TABLET AND DESKTOP
+===================================== */
 
 @media (min-width: 700px) {
+
     main {
-        max-width: 1000px;
-        margin: auto;
+        max-width: 950px;
+    }
+
+    .hero {
+        padding-top: 100px;
     }
 
     .courses {
@@ -302,4 +682,38 @@ footer small {
     .course-card {
         margin: 0;
     }
+
+    .dashboard {
+        max-width: 750px;
+    }
+
+}
+
+/* =====================================
+   SMALL ANDROID SCREENS
+===================================== */
+
+@media (max-width: 360px) {
+
+    .app-status {
+        font-size: 8px;
+    }
+
+    .brand {
+        font-size: 11px;
+    }
+
+    .logo-btn {
+        width: 42px;
+        height: 42px;
+    }
+
+    .hero-stats {
+        gap: 23px;
+    }
+
+    .week-card {
+        padding: 14px;
+    }
+
 }
