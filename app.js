@@ -1269,3 +1269,4 @@ function resetStudentData() {
 
 createStudentNavigation();
 applyStudentTheme();
+setActiveStudentTab("home");
