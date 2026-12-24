@@ -1,4 +1,11 @@
- 
+ window.addEventListener("DOMContentLoaded", () => {
+  const savedPage = localStorage.getItem("goldieCurrentPage");
+
+  if (savedPage) {
+    openCourse(savedPage);
+  }
+});
+
 const main = document.querySelector("main");
 const homeContent = main.innerHTML;
 
@@ -77,6 +84,7 @@ function openCourse(course) {
         renderDashboard();
     } else {
         renderComingSoon();
+     localStorage.setItem("goldieCurrentPage", course);
     }
 }
 
