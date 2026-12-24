@@ -1,4 +1,103 @@
 
+/* QUIZZES AND PRACTICAL EXERCISES */
+
+.quiz-card,
+.exercise-card {
+    background: var(--card);
+    border: 1px solid #292929;
+    padding: 24px;
+    margin: 20px 0 40px;
+}
+
+.quiz-card h3 {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.quiz-options {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.quiz-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background: #202020;
+    border: 1px solid #393939;
+    color: var(--white);
+    line-height: 1.5;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.quiz-option input {
+    accent-color: var(--gold);
+    margin-top: 4px;
+}
+
+.correct-answer,
+.wrong-answer {
+    padding: 18px;
+    margin-top: 20px;
+    background: #202020;
+    border-left: 3px solid var(--gold);
+}
+
+.correct-answer h3 {
+    color: var(--gold);
+}
+
+.wrong-answer h3 {
+    color: #e58b78;
+}
+
+.correct-answer p,
+.wrong-answer p {
+    color: var(--grey);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.exercise-card p {
+    color: var(--grey);
+    line-height: 1.6;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.exercise-card textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 15px;
+    margin: 10px 0 20px;
+    background: #202020;
+    border: 1px solid #393939;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.complete-btn {
+    width: 100%;
+    padding: 18px;
+    background: var(--gold);
+    color: #080808;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px 0 40px;
+}
+
+#exercise-status {
+    color: var(--gold);
+    margin-top: 12px;
+}
+
 * {
     margin: 0;
     padding: 0;
