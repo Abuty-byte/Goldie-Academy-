@@ -584,6 +584,20 @@ function restoreLastPage() {
     const savedPage = sessionStorage.getItem(
         "goldieCurrentPage"
     );
+    if (savedPage === "student-profile") {
+    renderStudentProfile();
+    return;
+}
+
+if (savedPage === "student-progress") {
+    renderStudentProgress();
+    return;
+}
+
+if (savedPage === "student-settings") {
+    renderStudentSettings();
+    return;
+}
 
     const savedDay = sessionStorage.getItem(
         "goldieCurrentDay"
@@ -710,6 +724,11 @@ function setActiveStudentTab(tab) {
             );
 
         });
+
+    sessionStorage.setItem(
+        "goldieCurrentPage",
+        "student-" + tab
+    );
 }
 
 // ==========================================
