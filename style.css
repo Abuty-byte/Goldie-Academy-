@@ -717,3 +717,293 @@ footer small {
     }
 
 }
+/* =====================================
+   GOLDIE STUDENT CENTER
+===================================== */
+
+.student-page {
+    padding-bottom: 110px;
+}
+
+.student-page h1 {
+    font-size: clamp(32px, 8vw, 48px);
+}
+
+/* BOTTOM NAVIGATION */
+
+#student-navigation {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-height: 72px;
+    background: #111;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 999;
+    padding: 8px 3px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+
+#student-navigation button {
+    background: none;
+    border: none;
+    color: var(--grey);
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex: 1;
+    min-height: 55px;
+    cursor: pointer;
+}
+
+#student-navigation button span {
+    font-size: 22px;
+}
+
+#student-navigation button.active {
+    color: var(--gold);
+}
+
+/* PROFILE */
+
+.profile-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 30px 20px;
+    text-align: center;
+    margin: 25px 0 35px;
+}
+
+.profile-avatar {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    margin: 0 auto 18px;
+    background: var(--gold);
+    color: #080808;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-size: 42px;
+    font-weight: bold;
+    border: 3px solid var(--gold-light);
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-card h2 {
+    margin: 0 0 8px;
+}
+
+.profile-card p {
+    color: var(--gold);
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.profile-card small {
+    color: var(--grey);
+    font-size: 12px;
+}
+
+/* PROFILE FORM */
+
+.student-form {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    display: grid;
+    gap: 12px;
+}
+
+.student-form label {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-top: 8px;
+}
+
+.student-form input {
+    width: 100%;
+    min-height: 48px;
+    padding: 13px;
+    background: #202020;
+    border: 1px solid #393939;
+    border-radius: 8px;
+    color: white;
+    font-size: 13px;
+}
+
+.student-form input:focus {
+    outline: 1px solid var(--gold);
+}
+
+.student-form input[type="file"] {
+    padding: 10px;
+    font-size: 11px;
+}
+
+.form-note {
+    color: var(--grey);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* PROGRESS STATISTICS */
+
+.student-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.student-stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 20px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.student-stat strong {
+    color: var(--gold);
+    font-size: 25px;
+}
+
+.student-stat span {
+    color: var(--grey);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* SETTINGS */
+
+.settings-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 18px 0;
+}
+
+.settings-card h3 {
+    color: var(--gold);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.settings-card p {
+    color: var(--grey);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 17px;
+}
+
+.setting-button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #202020;
+    color: var(--white);
+    border: 1px solid #393939;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.setting-button span {
+    color: var(--gold);
+    font-size: 9px;
+}
+
+.danger-button {
+    width: 100%;
+    min-height: 48px;
+    background: #321b19;
+    border: 1px solid #67332e;
+    border-radius: 8px;
+    color: #ff9c8b;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* LIGHT MODE */
+
+body.light-mode {
+    --black: #f4f1e9;
+    --white: #171717;
+    --grey: #66635e;
+    --card: #ffffff;
+    --border: #ded9cd;
+    background: var(--black);
+    color: var(--white);
+}
+
+body.light-mode #student-navigation {
+    background: #ffffff;
+}
+
+body.light-mode .student-form input,
+body.light-mode .setting-button {
+    background: #f1f1f1;
+    color: #171717;
+    border-color: #dedede;
+}
+
+body.light-mode .quiz-option {
+    background: #f1f1f1;
+    color: #171717;
+    border-color: #dedede;
+}
+
+body.light-mode .exercise-card textarea {
+    background: #f1f1f1;
+    color: #171717;
+}
+
+body.light-mode .back-btn {
+    background: #ffffff;
+    color: #9b782e;
+}
+
+/* SMALL SCREENS */
+
+@media (max-width: 360px) {
+
+    #student-navigation button {
+        font-size: 8px;
+    }
+
+    #student-navigation button span {
+        font-size: 19px;
+    }
+
+    .student-stat strong {
+        font-size: 21px;
+    }
+
+}
