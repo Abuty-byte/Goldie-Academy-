@@ -73,11 +73,12 @@ function goHome() {
 }
 
 function openCourse(course) {
+    localStorage.setItem("goldieCurrentPage", course);
+
     if (course === "ai") {
         renderDashboard();
     } else {
         renderComingSoon();
-     localStorage.setItem("goldieCurrentPage", course);
     }
 }
 
