@@ -128,10 +128,20 @@ body {
     border-bottom: 1px solid #252525;
 }
 
-.logo {
-    color: var(--gold);
-    font-size: 32px;
-    font-weight: bold;
+.logo-btn {
+    width: 48px;
+    height: 48px;
+    background: #D4AF37;
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    font-size: 30px;
+    font-weight: 900;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .brand {
