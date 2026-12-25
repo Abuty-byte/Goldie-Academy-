@@ -754,7 +754,6 @@ function isStudentRegistered() {
 function renderRegistration() {
 
     const nav = document.getElementById("student-navigation");
-
     if (nav) nav.style.display = "none";
 
     main.innerHTML = `
@@ -765,8 +764,7 @@ function renderRegistration() {
             <h1>START YOUR <span>JOURNEY</span></h1>
 
             <p class="intro">
-                Register your student profile to unlock your
-                learning journey.
+                Create your student account.
             </p>
 
             <div class="student-form">
@@ -780,21 +778,34 @@ function renderRegistration() {
                 <label>EMAIL ADDRESS</label>
                 <input id="register-email" type="email" placeholder="Your email">
 
-                <button class="primary-btn" onclick="registerStudent()">
-                    CREATE STUDENT PROFILE →
-                </button>
+                <label>PASSWORD</label>
+                <input id="register-password" type="password"
+                    placeholder="Create a password">
 
-                <p class="form-note">
-                    Your profile is saved locally on this device.
-                </p>
+                <label>CONFIRM PASSWORD</label>
+                <input id="register-confirm-password" type="password"
+                    placeholder="Confirm your password">
+
+                <button class="primary-btn" onclick="registerStudent()">
+                    CREATE ACCOUNT →
+                </button>
 
                 <p id="registration-message"></p>
 
-            </div>
+                <p>
+                    Already registered?
+                    <a href="#" onclick="renderLogin(); return false;">Login</a>
+                </p>
 
+                <p class="form-note">
+                    Your account is stored locally on this device.
+                </p>
+
+            </div>
         </section>
     `;
 }
+
 
 function registerStudent() {
 
