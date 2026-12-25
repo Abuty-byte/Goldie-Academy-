@@ -675,6 +675,104 @@ function saveAcademySettings() {
         JSON.stringify(academySettings)
     );
 }
+// ==========================================
+// LOCAL STUDENT REGISTRATION
+// ==========================================
+
+function isStudentRegistered() {
+    return studentProfile.registered === true;
+}
+
+function renderRegistration() {
+
+    const nav = document.getElementById("student-navigation");
+
+    if (nav) nav.style.display = "none";
+
+    main.innerHTML = `
+        <section class="dashboard registration-page">
+
+            <p class="eyebrow">GOLDIE ACADEMY / WELCOME</p>
+
+            <h1>START YOUR <span>JOURNEY</span></h1>
+
+            <p class="intro">
+                Register your student profile to unlock your
+                learning journey.
+            </p>
+
+            <div class="student-form">
+
+                <label>FULL NAME</label>
+                <input id="register-name" placeholder="Your full name">
+
+                <label>USERNAME</label>
+                <input id="register-username" placeholder="Choose a username">
+
+                <label>EMAIL ADDRESS</label>
+                <input id="register-email" type="email" placeholder="Your email">
+
+                <button class="primary-btn" onclick="registerStudent()">
+                    CREATE STUDENT PROFILE →
+                </button>
+
+                <p class="form-note">
+                    Your profile is saved locally on this device.
+                </p>
+
+                <p id="registration-message"></p>
+
+            </div>
+
+        </section>
+    `;
+}
+
+function registerStudent() {
+
+    const name = document.getElementById("register-name").value.trim();
+    const username = document.getElementById("register-username").value.trim();
+    const email = document.getElementById("register-email").value.trim();
+
+    const message = document.getElementById("registration-message");
+
+    if (!name || !username || !email) {
+        message.textContent = "Please complete all fields.";
+        return;
+    }
+
+    if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+        message.textContent =
+            "Username can only contain letters, numbers and underscores.";
+        return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        message.textContent = "Please enter a valid email address.";
+        return;
+    }
+
+    studentProfile.name = name;
+    studentProfile.username = username;
+    studentProfile.email = email;
+    studentProfile.registered = true;
+
+    saveStudentProfile();
+
+    sessionStorage.removeItem("goldieCurrentPage");
+    sessionStorage.removeItem("goldieCurrentWeek");
+    sessionStorage.removeItem("goldieCurrentDay");
+
+    const nav = document.getElementById("student-navigation");
+
+    if (nav) nav.style.display = "flex";
+
+    main.innerHTML = homeContent;
+
+    setActiveStudentTab("home");
+
+    alert("Welcome to GOLDIE ACADEMY! Your profile is ready.");
+}
 
 // ==========================================
 // BOTTOM NAVIGATION
