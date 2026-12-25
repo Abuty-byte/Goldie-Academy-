@@ -1687,15 +1687,19 @@ function resetStudentData() {
 createStudentNavigation();
 applyStudentTheme();
 
-if (isStudentRegistered()) {
+if (isStudentLoggedIn()) {
 
     const nav = document.getElementById("student-navigation");
-
     if (nav) nav.style.display = "flex";
 
     restoreLastPage();
+
+} else if (studentProfile.registered === true) {
+
+    renderLogin();
 
 } else {
 
     renderRegistration();
 }
+
