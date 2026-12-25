@@ -751,6 +751,13 @@ function isStudentRegistered() {
     return studentProfile.registered === true;
 }
 
+function isStudentLoggedIn() {
+    return (
+        studentProfile.registered === true &&
+        sessionStorage.getItem("goldieLoggedIn") === "true"
+    );
+}
+
 function renderRegistration() {
 
     const nav = document.getElementById("student-navigation");
@@ -760,12 +767,9 @@ function renderRegistration() {
         <section class="dashboard registration-page">
 
             <p class="eyebrow">GOLDIE ACADEMY / WELCOME</p>
-
             <h1>START YOUR <span>JOURNEY</span></h1>
 
-            <p class="intro">
-                Create your student account.
-            </p>
+            <p class="intro">Create your student account.</p>
 
             <div class="student-form">
 
@@ -797,15 +801,10 @@ function renderRegistration() {
                     <a href="#" onclick="renderLogin(); return false;">Login</a>
                 </p>
 
-                <p class="form-note">
-                    Your account is stored locally on this device.
-                </p>
-
             </div>
         </section>
     `;
 }
-
 
 function registerStudent() {
 
