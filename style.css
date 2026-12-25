@@ -1026,3 +1026,27 @@ body.light-mode .back-btn {
 
 }
 
+/* =====================================
+   GOLDIE LOCAL REGISTRATION
+===================================== */
+
+.registration-page {
+    max-width: 650px;
+    margin: 0 auto;
+    padding-top: 50px;
+    padding-bottom: 70px;
+}
+
+.registration-page .student-form {
+    margin-top: 30px;
+}
+
+.registration-page .student-form input {
+    width: 100%;
+}
+
+.day-card:disabled,
+.week-card button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
