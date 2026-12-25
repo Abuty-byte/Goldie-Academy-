@@ -730,12 +730,49 @@ let academySettings = JSON.parse(
     localStorage.getItem("goldieSettings") || "{}"
 );
 
-function saveStudentProfile() {
-    localStorage.setItem(
-        "goldieStudentProfile",
-        JSON.stringify(studentProfile)
+async function hashStudentPassword(password, saltHex) {
+
+    const encoder = new TextEncoder();
+
+    const salt = saltHex
+        ? new Uint8Array(
+            saltHex.match(/.{1,2}/g).map(byte => parseInt(byte, 16))
+        )
+        : crypto.getRandomValues(new Uint8Array(16));
+
+    const key = await crypto.subtle.importKey(
+        "raw",
+        encoder.encode(password),
+        "PBKDF2",
+        false,
+        ["deriveBits"]
     );
+
+    const result = await crypto.subtle.deriveBits(
+        {
+            name: "PBKDF2",
+            salt: salt,
+            iterations: 150000,
+            hash: "SHA-256"
+        },
+        key,
+        256
+    );
+
+    const hash = Array.from(new Uint8Array(result))
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("");
+
+    const saltValue = Array.from(salt)
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("");
+
+    return {
+        hash: hash,
+        salt: saltValue
+    };
 }
+
 
 function saveAcademySettings() {
     localStorage.setItem(
@@ -748,7 +785,7 @@ function saveAcademySettings() {
 // ==========================================
 
 function isStudentRegistered() {
-    return studentProfile.registered === true;
+    return isStudentLoggedIn();
 }
 
 function isStudentLoggedIn() {
@@ -757,6 +794,7 @@ function isStudentLoggedIn() {
         sessionStorage.getItem("goldieLoggedIn") === "true"
     );
 }
+
 
 function renderRegistration() {
 
@@ -806,22 +844,29 @@ function renderRegistration() {
     `;
 }
 
-function registerStudent() {
+
+async function registerStudent() {
 
     const name = document.getElementById("register-name").value.trim();
     const username = document.getElementById("register-username").value.trim();
     const email = document.getElementById("register-email").value.trim();
+    const password = document.getElementById("register-password").value;
+    const confirmPassword = document.getElementById("register-confirm-password").value;
 
     const message = document.getElementById("registration-message");
 
-    if (!name || !username || !email) {
+    if (studentProfile.registered) {
+        message.textContent = "An account already exists on this device. Please log in.";
+        return;
+    }
+
+    if (!name || !username || !email || !password || !confirmPassword) {
         message.textContent = "Please complete all fields.";
         return;
     }
 
     if (!/^[a-zA-Z0-9_]+$/.test(username)) {
-        message.textContent =
-            "Username can only contain letters, numbers and underscores.";
+        message.textContent = "Username can only contain letters, numbers and underscores.";
         return;
     }
 
@@ -830,26 +875,209 @@ function registerStudent() {
         return;
     }
 
-    studentProfile.name = name;
-    studentProfile.username = username;
-    studentProfile.email = email;
-    studentProfile.registered = true;
+    if (password.length < 8) {
+        message.textContent = "Password must contain at least 8 characters.";
+        return;
+    }
 
-    saveStudentProfile();
+    if (password !== confirmPassword) {
+        message.textContent = "Passwords do not match.";
+        return;
+    }
 
-    sessionStorage.removeItem("goldieCurrentPage");
-    sessionStorage.removeItem("goldieCurrentWeek");
-    sessionStorage.removeItem("goldieCurrentDay");
+    try {
+        const passwordData = await hashStudentPassword(password);
+
+        studentProfile.name = name;
+        studentProfile.username = username;
+        studentProfile.email = email;
+        studentProfile.passwordHash = passwordData.hash;
+        studentProfile.passwordSalt = passwordData.salt;
+        studentProfile.registered = true;
+
+        saveStudentProfile();
+
+        sessionStorage.setItem("goldieLoggedIn", "true");
+
+        sessionStorage.removeItem("goldieCurrentPage");
+        sessionStorage.removeItem("goldieCurrentWeek");
+        sessionStorage.removeItem("goldieCurrentDay");
+
+        const nav = document.getElementById("student-navigation");
+        if (nav) nav.style.display = "flex";
+
+        main.innerHTML = homeContent;
+        setActiveStudentTab("home");
+
+        alert("Welcome to GOLDIE ACADEMY!");
+
+    } catch (error) {
+        message.textContent = "Account creation failed. Please try again.";
+        console.error(error);
+    }
+}
+
+function renderLogin() {
 
     const nav = document.getElementById("student-navigation");
+    if (nav) nav.style.display = "none";
 
-    if (nav) nav.style.display = "flex";
+    main.innerHTML = `
+        <section class="dashboard registration-page">
 
-    main.innerHTML = homeContent;
+            <p class="eyebrow">GOLDIE ACADEMY / STUDENT LOGIN</p>
 
-    setActiveStudentTab("home");
+            <h1>WELCOME <span>BACK</span></h1>
 
-    alert("Welcome to GOLDIE ACADEMY! Your profile is ready.");
+            <div class="student-form">
+
+                <label>USERNAME OR EMAIL</label>
+                <input id="login-identity" placeholder="Enter username or email">
+
+                <label>PASSWORD</label>
+                <input id="login-password" type="password"
+                    placeholder="Enter your password">
+
+                <button class="primary-btn" onclick="loginStudent()">
+                    LOGIN →
+                </button>
+
+                <p id="login-message"></p>
+
+                <p>
+                    <a href="#" onclick="renderForgotPassword(); return false;">
+                        Forgot password?
+                    </a>
+                </p>
+
+                <p>
+                    New student?
+                    <a href="#" onclick="renderRegistration(); return false;">
+                        Register
+                    </a>
+                </p>
+
+            </div>
+        </section>
+    `;
+}
+
+
+async function loginStudent() {
+
+    const identity = document.getElementById("login-identity").value.trim().toLowerCase();
+    const password = document.getElementById("login-password").value;
+    const message = document.getElementById("login-message");
+
+    if (!identity || !password) {
+        message.textContent = "Enter your username/email and password.";
+        return;
+    }
+
+    if (!studentProfile.registered ||
+        !studentProfile.passwordHash ||
+        !studentProfile.passwordSalt) {
+        message.textContent = "No password-enabled account was found on this device.";
+        return;
+    }
+
+    const matches =
+        identity === (studentProfile.username || "").toLowerCase() ||
+        identity === (studentProfile.email || "").toLowerCase();
+
+    if (!matches) {
+        message.textContent = "Account not found.";
+        return;
+    }
+
+    try {
+        const result = await hashStudentPassword(
+            password,
+            studentProfile.passwordSalt
+        );
+
+        if (result.hash !== studentProfile.passwordHash) {
+            message.textContent = "Incorrect password.";
+            return;
+        }
+
+        sessionStorage.setItem("goldieLoggedIn", "true");
+
+        const nav = document.getElementById("student-navigation");
+        if (nav) nav.style.display = "flex";
+
+        main.innerHTML = homeContent;
+        setActiveStudentTab("home");
+
+    } catch (error) {
+        message.textContent = "Login failed. Please try again.";
+        console.error(error);
+    }
+}
+
+
+function renderForgotPassword() {
+
+    const nav = document.getElementById("student-navigation");
+    if (nav) nav.style.display = "none";
+
+    main.innerHTML = `
+        <section class="dashboard registration-page">
+
+            <p class="eyebrow">GOLDIE ACADEMY / ACCOUNT RECOVERY</p>
+
+            <h1>FORGOT <span>PASSWORD?</span></h1>
+
+            <p class="intro">
+                Online password recovery will be available
+                when GOLDIE ACADEMY connects to its online database.
+            </p>
+
+            <div class="student-form">
+
+                <label>REGISTERED EMAIL</label>
+                <input type="email" id="recovery-email"
+                    placeholder="Enter your registered email">
+
+                <p id="recovery-message"></p>
+
+                <button class="primary-btn"
+                    onclick="showRecoveryMessage()">
+                    CONTINUE
+                </button>
+
+                <p>
+                    <a href="#" onclick="renderLogin(); return false;">
+                        Back to Login
+                    </a>
+                </p>
+
+            </div>
+        </section>
+    `;
+}
+
+
+function showRecoveryMessage() {
+
+    const email = document.getElementById("recovery-email").value.trim();
+    const message = document.getElementById("recovery-message");
+
+    if (!email) {
+        message.textContent = "Enter your registered email.";
+        return;
+    }
+
+    message.textContent =
+        "Online email recovery is coming soon. Your password has not been changed.";
+}
+
+
+function logoutStudent() {
+
+    sessionStorage.removeItem("goldieLoggedIn");
+
+    renderLogin();
 }
 
 // ==========================================
