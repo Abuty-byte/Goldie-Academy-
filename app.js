@@ -1462,6 +1462,22 @@ function resetStudentData() {
 // INITIALIZE STUDENT CENTER
 // ==========================================
 
+// ==========================================
+// INITIALIZE APPLICATION
+// ==========================================
+
 createStudentNavigation();
 applyStudentTheme();
-setActiveStudentTab("home");
+
+if (isStudentRegistered()) {
+
+    const nav = document.getElementById("student-navigation");
+
+    if (nav) nav.style.display = "flex";
+
+    restoreLastPage();
+
+} else {
+
+    renderRegistration();
+}
