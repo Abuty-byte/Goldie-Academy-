@@ -278,90 +278,78 @@ function renderDashboard() {
 // ==========================================
 // WEEK PAGE
 // ==========================================
-function renderDashboard() {
+function openWeek(index) {
 
     if (!isStudentRegistered()) {
         renderRegistration();
         return;
     }
 
-    sessionStorage.removeItem("goldieCurrentWeek");
+    if (!Number.isInteger(index) || index < 0 || index >= 8) {
+        return;
+    }
+
+    const firstDay = index * 7 + 1;
+
+    if (firstDay > getUnlockedDay()) {
+        alert("Complete your previous lessons first.");
+        renderDashboard();
+        return;
+    }
+
+    sessionStorage.setItem("goldieCurrentPage", "ai");
+
+    sessionStorage.setItem(
+        "goldieCurrentWeek",
+        String(index)
+    );
+
     sessionStorage.removeItem("goldieCurrentDay");
-
-    const completed = Object.keys(progress).filter(
-        day => progress[day]
-    ).length;
-
-    const percentage = Math.round((completed / 56) * 100);
 
     const unlockedDay = getUnlockedDay();
 
     main.innerHTML = `
         <section class="dashboard">
 
-            <button class="back-btn" onclick="goHome()">
-                ← HOME
+            <button class="back-btn" onclick="renderDashboard()">
+                ← CURRICULUM
             </button>
 
-            <p class="eyebrow">YOUR LEARNING JOURNEY</p>
-
-            <h1>AI <span>MASTERY</span></h1>
-
-            <p class="intro">
-                Learn artificial intelligence through structured
-                lessons, challenging questions and practical work.
+            <p class="eyebrow">
+                AI MASTERY / WEEK ${index + 1}
             </p>
 
-            <div class="progress-box">
+            <h1>${weeks[index]}</h1>
 
-                <div class="progress-info">
-                    <span>COMPLETED DAYS</span>
-                    <span>${completed} / 56</span>
-                </div>
+            <p class="intro">
+                Complete each lesson to unlock the next one.
+            </p>
 
-                <div class="progress-track">
-                    <div class="progress-fill"
-                        style="width:${percentage}%">
-                    </div>
-                </div>
+            <div class="day-list">
 
-                <p>${percentage}% overall progress</p>
+                ${Array.from({ length: 7 }, (_, i) => {
 
-            </div>
-
-            <h2>YOUR CURRICULUM</h2>
-
-            <div class="week-list">
-
-                ${weeks.map((week, index) => {
-
-                    const firstDay = index * 7 + 1;
-                    const locked = firstDay > unlockedDay;
+                    const day = firstDay + i;
+                    const done = !!progress[day];
+                    const locked = day > unlockedDay;
 
                     return `
-                        <article class="week-card">
+                        <button
+                            class="day-card"
+                            ${locked ? "disabled" : ""}
+                            onclick="openDay(${day}, ${index})">
 
-                            <div>
-                                <span class="course-number">
-                                    WEEK ${index + 1}
-                                </span>
+                            <span>DAY ${day}</span>
 
-                                <h3>${week}</h3>
+                            <strong>
+                                ${done
+                                    ? "COMPLETED ✓"
+                                    : locked
+                                        ? "🔒 LOCKED"
+                                        : "OPEN LESSON →"}
+                            </strong>
 
-                                <p>
-                                    Days ${firstDay}–${firstDay + 6}
-                                </p>
-                            </div>
-
-                            <button
-                                ${locked ? "disabled" : ""}
-                                onclick="openWeek(${index})">
-
-                                ${locked ? "🔒 LOCKED" : "OPEN →"}
-
-                            </button>
-
-                        </article>
+                        </button>
                     `;
 
                 }).join("")}
