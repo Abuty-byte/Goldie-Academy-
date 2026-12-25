@@ -278,6 +278,7 @@ function renderDashboard() {
 // ==========================================
 // WEEK PAGE
 // ==========================================
+
 function openWeek(index) {
 
     if (!isStudentRegistered()) {
@@ -290,23 +291,19 @@ function openWeek(index) {
     }
 
     const firstDay = index * 7 + 1;
+    const unlockedDay = getUnlockedDay();
 
-    if (firstDay > getUnlockedDay()) {
+    if (firstDay > unlockedDay) {
         alert("Complete your previous lessons first.");
         renderDashboard();
         return;
     }
 
     sessionStorage.setItem("goldieCurrentPage", "ai");
-
-    sessionStorage.setItem(
-        "goldieCurrentWeek",
-        String(index)
-    );
-
+    sessionStorage.setItem("goldieCurrentWeek", String(index));
     sessionStorage.removeItem("goldieCurrentDay");
 
-    const unlockedDay = getUnlockedDay();
+    const visibleDays = Math.min(7, unlockedDay - firstDay + 1);
 
     main.innerHTML = `
         <section class="dashboard">
@@ -327,26 +324,20 @@ function openWeek(index) {
 
             <div class="day-list">
 
-                ${Array.from({ length: 7 }, (_, i) => {
+                ${Array.from({ length: visibleDays }, (_, i) => {
 
                     const day = firstDay + i;
                     const done = !!progress[day];
-                    const locked = day > unlockedDay;
 
                     return `
                         <button
                             class="day-card"
-                            ${locked ? "disabled" : ""}
                             onclick="openDay(${day}, ${index})">
 
                             <span>DAY ${day}</span>
 
                             <strong>
-                                ${done
-                                    ? "COMPLETED ✓"
-                                    : locked
-                                        ? "🔒 LOCKED"
-                                        : "OPEN LESSON →"}
+                                ${done ? "COMPLETED ✓" : "OPEN LESSON →"}
                             </strong>
 
                         </button>
@@ -359,6 +350,7 @@ function openWeek(index) {
         </section>
     `;
 }
+
 // ==========================================
 // DAILY LESSON PAGE
 // ==========================================
