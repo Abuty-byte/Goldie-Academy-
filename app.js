@@ -101,12 +101,43 @@ function goHome() {
     main.innerHTML = homeContent;
     setActiveStudentTab("home");
 }
+// ==========================================
+// SEQUENTIAL LESSON ACCESS
+// ==========================================
 
+function getUnlockedDay() {
+
+    for (let day = 1; day <= 56; day++) {
+
+        if (!progress[day]) {
+            return day;
+        }
+    }
+
+    return 57;
+}
+
+function canAccessDay(day) {
+
+    if (!isStudentRegistered()) return false;
+
+    if (!Number.isInteger(day) || day < 1 || day > 56) {
+        return false;
+    }
+
+    return day <= getUnlockedDay();
+}
 // ==========================================
 // COURSE NAVIGATION
 // ==========================================
 
 function openCourse(course) {
+
+    if (!isStudentRegistered()) {
+        renderRegistration();
+        return;
+    }
+
     sessionStorage.setItem("goldieCurrentPage", course);
 
     sessionStorage.removeItem("goldieCurrentWeek");
@@ -151,17 +182,23 @@ function renderComingSoon() {
 // ==========================================
 // AI MASTERY DASHBOARD
 // ==========================================
-
 function renderDashboard() {
+
+    if (!isStudentRegistered()) {
+        renderRegistration();
+        return;
+    }
 
     sessionStorage.removeItem("goldieCurrentWeek");
     sessionStorage.removeItem("goldieCurrentDay");
 
-    const completed = Object.keys(progress).length;
+    const completed = Object.keys(progress).filter(
+        day => progress[day]
+    ).length;
 
-    const percentage = Math.round(
-        (completed / 56) * 100
-    );
+    const percentage = Math.round((completed / 56) * 100);
+
+    const unlockedDay = getUnlockedDay();
 
     main.innerHTML = `
         <section class="dashboard">
@@ -170,9 +207,7 @@ function renderDashboard() {
                 ← HOME
             </button>
 
-            <p class="eyebrow">
-                YOUR LEARNING JOURNEY
-            </p>
+            <p class="eyebrow">YOUR LEARNING JOURNEY</p>
 
             <h1>AI <span>MASTERY</span></h1>
 
@@ -189,8 +224,7 @@ function renderDashboard() {
                 </div>
 
                 <div class="progress-track">
-                    <div
-                        class="progress-fill"
+                    <div class="progress-fill"
                         style="width:${percentage}%">
                     </div>
                 </div>
@@ -203,89 +237,35 @@ function renderDashboard() {
 
             <div class="week-list">
 
-                ${weeks.map((week, index) => `
-                    <article class="week-card">
+                ${weeks.map((week, index) => {
 
-                        <div>
-                            <span class="course-number">
-                                WEEK ${index + 1}
-                            </span>
-
-                            <h3>${week}</h3>
-
-                            <p>
-                                Days ${index * 7 + 1}–${index * 7 + 7}
-                            </p>
-                        </div>
-
-                        <button onclick="openWeek(${index})">
-                            OPEN →
-                        </button>
-
-                    </article>
-                `).join("")}
-
-            </div>
-
-        </section>
-    `;
-}
-
-// ==========================================
-// WEEK PAGE
-// ==========================================
-
-function openWeek(index) {
-
-    sessionStorage.setItem("goldieCurrentPage", "ai");
-
-    sessionStorage.setItem(
-        "goldieCurrentWeek",
-        String(index)
-    );
-
-    sessionStorage.removeItem("goldieCurrentDay");
-
-    const firstDay = index * 7 + 1;
-
-    main.innerHTML = `
-        <section class="dashboard">
-
-            <button
-                class="back-btn"
-                onclick="renderDashboard()">
-                ← CURRICULUM
-            </button>
-
-            <p class="eyebrow">
-                AI MASTERY / WEEK ${index + 1}
-            </p>
-
-            <h1>${weeks[index]}</h1>
-
-            <p class="intro">
-                Seven days of learning and practice.
-            </p>
-
-            <div class="day-list">
-
-                ${Array.from({ length: 7 }, (_, i) => {
-
-                    const day = firstDay + i;
-                    const done = progress[day];
+                    const firstDay = index * 7 + 1;
+                    const locked = firstDay > unlockedDay;
 
                     return `
-                        <button
-                            class="day-card"
-                            onclick="openDay(${day}, ${index})">
+                        <article class="week-card">
 
-                            <span>DAY ${day}</span>
+                            <div>
+                                <span class="course-number">
+                                    WEEK ${index + 1}
+                                </span>
 
-                            <strong>
-                                ${done ? "COMPLETED ✓" : "OPEN LESSON →"}
-                            </strong>
+                                <h3>${week}</h3>
 
-                        </button>
+                                <p>
+                                    Days ${firstDay}–${firstDay + 6}
+                                </p>
+                            </div>
+
+                            <button
+                                ${locked ? "disabled" : ""}
+                                onclick="openWeek(${index})">
+
+                                ${locked ? "🔒 LOCKED" : "OPEN →"}
+
+                            </button>
+
+                        </article>
                     `;
 
                 }).join("")}
@@ -295,12 +275,117 @@ function openWeek(index) {
         </section>
     `;
 }
+// ==========================================
+// WEEK PAGE
+// ==========================================
+function renderDashboard() {
 
+    if (!isStudentRegistered()) {
+        renderRegistration();
+        return;
+    }
+
+    sessionStorage.removeItem("goldieCurrentWeek");
+    sessionStorage.removeItem("goldieCurrentDay");
+
+    const completed = Object.keys(progress).filter(
+        day => progress[day]
+    ).length;
+
+    const percentage = Math.round((completed / 56) * 100);
+
+    const unlockedDay = getUnlockedDay();
+
+    main.innerHTML = `
+        <section class="dashboard">
+
+            <button class="back-btn" onclick="goHome()">
+                ← HOME
+            </button>
+
+            <p class="eyebrow">YOUR LEARNING JOURNEY</p>
+
+            <h1>AI <span>MASTERY</span></h1>
+
+            <p class="intro">
+                Learn artificial intelligence through structured
+                lessons, challenging questions and practical work.
+            </p>
+
+            <div class="progress-box">
+
+                <div class="progress-info">
+                    <span>COMPLETED DAYS</span>
+                    <span>${completed} / 56</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill"
+                        style="width:${percentage}%">
+                    </div>
+                </div>
+
+                <p>${percentage}% overall progress</p>
+
+            </div>
+
+            <h2>YOUR CURRICULUM</h2>
+
+            <div class="week-list">
+
+                ${weeks.map((week, index) => {
+
+                    const firstDay = index * 7 + 1;
+                    const locked = firstDay > unlockedDay;
+
+                    return `
+                        <article class="week-card">
+
+                            <div>
+                                <span class="course-number">
+                                    WEEK ${index + 1}
+                                </span>
+
+                                <h3>${week}</h3>
+
+                                <p>
+                                    Days ${firstDay}–${firstDay + 6}
+                                </p>
+                            </div>
+
+                            <button
+                                ${locked ? "disabled" : ""}
+                                onclick="openWeek(${index})">
+
+                                ${locked ? "🔒 LOCKED" : "OPEN →"}
+
+                            </button>
+
+                        </article>
+                    `;
+
+                }).join("")}
+
+            </div>
+
+        </section>
+    `;
+}
 // ==========================================
 // DAILY LESSON PAGE
 // ==========================================
 
 function openDay(day, week) {
+        if (!isStudentRegistered()) {
+        renderRegistration();
+        return;
+    }
+
+    if (!canAccessDay(day) || week !== Math.floor((day - 1) / 7)) {
+        alert("This lesson is locked. Complete the previous lesson first.");
+        renderDashboard();
+        return;
+    }
 
     sessionStorage.setItem("goldieCurrentPage", "ai");
 
@@ -544,7 +629,10 @@ function saveExercise(day) {
 // ==========================================
 
 function completeDay(day, week) {
-
+    if (!canAccessDay(day)) {
+        alert("You cannot complete a locked lesson.");
+        return;
+    }
     if (!exercises[day] || !exercises[day].trim()) {
 
         alert(
