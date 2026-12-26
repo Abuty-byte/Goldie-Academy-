@@ -111,7 +111,7 @@ const $=id=>document.getElementById(id);
 function load(){try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&saved.profile){state={...state,...saved};}}catch(e){}}
 function save(){localStorage.setItem(KEY,JSON.stringify(state));}
 function totalCompleted(){return (state.trackCompleted?.ai||[]).filter(d=>(state.trackCompleted?.cyber||[]).includes(d)).length}
-function ensureTrackProgress(){state.trackCompleted=state.trackCompleted||{ai:[],cyber:[]};state.completed=state.completed||[];state.trackCompleted.ai=[...new Set([...state.trackCompleted.ai,...state.completed])].sort((a,b)=>a-b);state.trackCompleted.cyber=[...new Set([...state.trackCompleted.cyber,...state.completed])].sort((a,b)=>a-b)}
+function ensureTrackProgress(){if(state.subject!=="ai"&&state.subject!=="cyber")state.subject="ai";state.trackCompleted=state.trackCompleted||{ai:[],cyber:[]};state.completed=state.completed||[];state.trackCompleted.ai=[...new Set([...state.trackCompleted.ai,...state.completed])].sort((a,b)=>a-b);state.trackCompleted.cyber=[...new Set([...state.trackCompleted.cyber,...state.completed])].sort((a,b)=>a-b)}
 function unlockedTrackDay(subject){ensureTrackProgress();const done=state.trackCompleted[subject]||[];let day=1;while(day<=56&&done.includes(day))day++;return Math.min(56,day)}
 function isDayAvailable(day){return day<=Math.max(unlockedTrackDay("ai"),unlockedTrackDay("cyber"))}
 function isTrackDone(day,subject){ensureTrackProgress();return state.trackCompleted[subject].includes(day)}
