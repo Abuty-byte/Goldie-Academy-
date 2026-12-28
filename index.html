@@ -42,36 +42,53 @@ body{overflow:auto}
   .classroom-view .day-list{display:flex;overflow:visible;flex-wrap:wrap}
 }
 
+
+/* Goldie Academy identity and clearer home dashboard */
+.brand-mark{width:44px;height:44px;border:0;border-radius:0;box-shadow:none;display:grid;place-items:center;overflow:visible}
+.goldie-symbol{display:block;width:100%;height:100%}
+.hero-art{padding:18px;background:radial-gradient(circle at 50% 45%,#33254b55,transparent 60%),#050505}
+.hero-art .goldie-symbol{width:min(72%,230px);height:auto;max-height:220px;filter:drop-shadow(0 12px 26px #0009)}
+.learning-paths{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 28px}
+.path-card{display:flex;flex-direction:column;gap:10px;min-height:190px;padding:20px;text-align:left;color:var(--text);background:linear-gradient(145deg,#17191f,#101216);border:1px solid var(--line);border-radius:18px;transition:.2s}
+.path-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.path-card strong,.revision-card strong{font:1.55rem Georgia,serif;color:var(--gold2)}
+.path-card>span:not(.path-kicker):not(.path-bottom):not(.track-progress){color:#b9bbc2;font-size:.88rem;line-height:1.5}
+.path-kicker{font-size:.68rem;letter-spacing:.16em;font-weight:800;color:var(--gold)}
+.path-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto;font-size:.8rem;color:#e8d7b0}
+.path-arrow{font-size:1.2rem;font-style:normal}
+.track-progress{height:6px;border-radius:99px;background:#2b2e35;overflow:hidden}
+.track-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#b78b3b,#f0d58d);border-radius:99px}
+.ai-path{border-top:2px solid #d7ad55}.cyber-path{border-top:2px solid #2356d9}
+.revision-card{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 20px;border:1px solid #5c4a2d;border-radius:18px;background:linear-gradient(110deg,#201b13,#111318)}
+.revision-card p{margin:5px 0 0;color:var(--muted);font-size:.85rem}
+@media(max-width:650px){.learning-paths{grid-template-columns:1fr}.revision-card{grid-column:auto;align-items:flex-start;flex-direction:column}.path-card{min-height:170px}.brand-mark{width:38px;height:38px}}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><div class="brand-mark">G</div><span>GOLDIE <span class="gold">ACADEMY</span></span></div>
-  <nav class="nav-tabs" aria-label="Main navigation"><button class="nav-tab active" id="nav-dashboard">Dashboard</button><button class="nav-tab" id="nav-classroom">Classroom</button></nav>
-  <div class="top-actions"><span class="pill">56-DAY LEARNING JOURNEY</span><span id="header-user" class="muted"></span><button id="signout" class="btn ghost hidden">Sign out</button></div>
+  <div class="brand"><span class="brand-mark"><svg class="goldie-symbol" viewBox="0 0 512 512" role="img" aria-label="Goldie Academy logo" xmlns="http://www.w3.org/2000/svg"><path fill="#d8b66f" d="M250 20 88 224l125 106 59-74-61-42 44-65z"/><path fill="#a98232" d="m88 224 125 106 46-61-107-52z"/><path fill="#1245df" d="m286 105 147 146-79 69-91-117-45-22z"/><path fill="#5520a4" d="m354 320 79-69-202 239 68-144z"/><path fill="#35156d" d="m354 320-55 26-68 144 115-170z"/><path fill="#050505" d="m255 207 83 75-83 87-86-87z"/><path fill="#57259b" d="m249 238-56 44 56 54z"/><path fill="#07866e" d="m262 238 58 44-58 54z"/></svg></span><span>GOLDIE <span class="gold">ACADEMY</span></span></div>
+  <nav class="nav-tabs" aria-label="Main navigation"><button class="nav-tab active" id="nav-dashboard">Home</button><button class="nav-tab" id="nav-classroom">Classroom</button></nav>
+  <div class="top-actions"><span class="pill">56-DAY LEARNING JOURNEY</span></div>
 </header>
 <main id="app">
-<section id="registration" class="welcome">
-  <div class="eyebrow">A focused learning experience</div>
-  <h1>Learn. Build. <span class="gold">Secure.</span></h1>
-  <p class="muted">A practical 8-week journey through AI mastery and cybersecurity. One day at a time. No skipping ahead.</p>
-  <div class="field"><label for="student-name">Your name</label><input id="student-name" maxlength="40" autocomplete="name" placeholder="Enter your name"></div>
-  <div class="field"><label for="student-email">Email (optional)</label><input id="student-email" maxlength="100" type="email" autocomplete="email" placeholder="you@example.com"></div>
-  <button id="start-btn" class="btn primary" style="width:100%" type="button" disabled>Enter your details to begin</button><p id="registration-feedback" class="feedback" role="status" aria-live="polite"></p>
-  <p class="notice">Your profile and progress are saved on this device in this browser. This first version does not use an online account or server.</p>
-</section>
+
 <div id="dashboard" class="hidden">
   <div class="shell">
     <div id="dashboard-view" class="dashboard-view">
     <section class="hero">
-      <div><div class="eyebrow">GOLDIE ACADEMY · STUDENT DASHBOARD</div><h1>Build skills that <span>move you forward.</span></h1><p>Master practical AI skills, understand digital security, and build the confidence to create useful technology. Progress unlocks one day at a time.</p><button id="continue-btn" class="btn primary">Continue learning →</button></div>
-      <div class="hero-art"><div class="hero-emblem">G</div><div class="hero-caption">TRADE WITH PRECISION · LEARN WITH PURPOSE</div></div>
+      <div><div class="eyebrow">GOLDIE ACADEMY · YOUR LEARNING HOME</div><h1>Learn with purpose. <span>Build real skills.</span></h1><p>A guided 56-day learning journey with two independent paths. Choose AI Mastery or Cybersecurity, study one lesson at a time, and use Revision whenever you need a recap.</p><button id="continue-btn" class="btn primary">Continue learning →</button></div>
+      <div class="hero-art"><svg class="goldie-symbol" viewBox="0 0 512 512" role="img" aria-label="Goldie Academy logo" xmlns="http://www.w3.org/2000/svg"><path fill="#d8b66f" d="M250 20 88 224l125 106 59-74-61-42 44-65z"/><path fill="#a98232" d="m88 224 125 106 46-61-107-52z"/><path fill="#1245df" d="m286 105 147 146-79 69-91-117-45-22z"/><path fill="#5520a4" d="m354 320 79-69-202 239 68-144z"/><path fill="#35156d" d="m354 320-55 26-68 144 115-170z"/><path fill="#050505" d="m255 207 83 75-83 87-86-87z"/><path fill="#57259b" d="m249 238-56 44 56 54z"/><path fill="#07866e" d="m262 238 58 44-58 54z"/></svg><div class="hero-caption">LEARN. BUILD. SECURE.</div></div>
     </section>
     <section class="stats">
       <div class="stat"><strong id="stat-complete">0 / 56</strong><span>Days completed</span></div>
       <div class="stat"><strong id="stat-percent">0%</strong><span>Journey progress</span></div>
       <div class="stat"><strong id="stat-week">Week 1</strong><span>Current week</span></div>
       <div class="stat"><strong id="stat-streak">0</strong><span>Lessons completed</span></div>
+    </section>
+    <section class="learning-paths" aria-label="Choose a learning path">
+      <button class="path-card ai-path" id="ai-track-btn"><span class="path-kicker">PATH 01 · 60 MIN / DAY</span><strong>AI Mastery</strong><span>Learn AI concepts, prompt engineering, tools, agents, automation, APIs, and build an assistant.</span><span class="path-bottom"><b id="ai-progress-label">0 / 56 lessons</b><i class="path-arrow">→</i></span><span class="track-progress"><i id="ai-progress-bar"></i></span></button>
+      <button class="path-card cyber-path" id="cyber-track-btn"><span class="path-kicker">PATH 02 · 60 MIN / DAY</span><strong>Cybersecurity</strong><span>Understand digital safety, networks, cryptography, social engineering, Android security, and ethical testing.</span><span class="path-bottom"><b id="cyber-progress-label">0 / 56 lessons</b><i class="path-arrow">→</i></span><span class="track-progress"><i id="cyber-progress-bar"></i></span></button>
+      <div class="revision-card"><div><span class="path-kicker">REVIEW · 30 MIN</span><strong>Revision & recap</strong><p>Revisit both subjects, connect the ideas, and save a short summary for the day.</p></div><button id="revision-btn" class="btn">Open revision →</button></div>
     </section>
     <div class="section-head"><div><div class="eyebrow">THE CURRICULUM</div><h2>Eight weeks. One clear path.</h2></div><span class="muted" id="week-summary">56 lessons · 2 subjects</span></div>
     <div id="week-grid" class="weeks"></div>
@@ -109,10 +126,10 @@ const explanations = {
 "APIs & Integrations / Web Security":"Understand how applications exchange data and how websites defend accounts, sessions, and user input.",
 "Build an AI Assistant & Personal Security Audit":"Bring your AI skills together in a small project and turn security lessons into a practical personal plan."
 };
-let state={profile:null,completed:[],selectedDay:1,subject:"ai"};
+let state={profile:{name:"Student"},completed:[],selectedDay:1,subject:"ai"};
 const KEY="goldieAcademy.v1";
 const $=id=>document.getElementById(id);
-function load(){try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&saved.profile){state={...state,...saved};}}catch(e){}}
+function load(){try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&typeof saved==="object"){state={...state,...saved,profile:{name:"Student"}};}}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){return false}}
 function totalCompleted(){return (state.trackCompleted?.ai||[]).filter(d=>(state.trackCompleted?.cyber||[]).includes(d)).length}
 function ensureTrackProgress(){if(state.subject!=="ai"&&state.subject!=="cyber")state.subject="ai";state.trackCompleted=state.trackCompleted||{ai:[],cyber:[]};state.completed=state.completed||[];state.trackCompleted.ai=[...new Set([...state.trackCompleted.ai,...state.completed])].sort((a,b)=>a-b);state.trackCompleted.cyber=[...new Set([...state.trackCompleted.cyber,...state.completed])].sort((a,b)=>a-b)}
@@ -124,9 +141,8 @@ function unlockedDay(){return Math.max(unlockedTrackDay("ai"),unlockedTrackDay("
 function currentWeek(day){return Math.floor((day-1)/7)}
 function dayInfo(day){const w=currentWeek(day),n=(day-1)%7;return {day,week:w+1,weekName:curriculum[w].week,ai:curriculum[w].ai[n],cyber:curriculum[w].cyber[n]}}
 function safeText(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function render(){if(!state.profile){$("registration").classList.remove("hidden");$("dashboard").classList.add("hidden");$("signout").classList.add("hidden");return}
-$("registration").classList.add("hidden");$("dashboard").classList.remove("hidden");$("signout").classList.remove("hidden");$("header-user").textContent=state.profile.name;
-const done=totalCompleted(),pct=Math.round(done/56*100),next=unlockedDay();$("stat-complete").textContent=done+" / 56";$("stat-percent").textContent=pct+"%";$("stat-week").textContent="Week "+Math.min(8,currentWeek(next)+1);$("stat-streak").textContent=done;$("week-summary").textContent=done+" days completed · "+(56-done)+" remaining";
+function render(){$("dashboard").classList.remove("hidden");ensureTrackProgress();
+const done=totalCompleted(),aiDone=state.trackCompleted.ai.length,cyberDone=state.trackCompleted.cyber.length,pct=Math.round(done/56*100),next=unlockedDay();$("stat-complete").textContent=done+" / 56";$("stat-percent").textContent=pct+"%";$("stat-week").textContent="Week "+Math.min(8,currentWeek(next)+1);$("stat-streak").textContent=aiDone+cyberDone;$("week-summary").textContent=done+" days fully completed · "+(56-done)+" remaining";$("ai-progress-label").textContent=aiDone+" / 56 lessons";$("cyber-progress-label").textContent=cyberDone+" / 56 lessons";$("ai-progress-bar").style.width=(aiDone/56*100)+"%";$("cyber-progress-bar").style.width=(cyberDone/56*100)+"%";
 $("week-grid").innerHTML=curriculum.map((w,i)=>{const start=i*7+1,weekDone=state.completed.filter(d=>d>=start&&d<start+7).length,locked=start>next;return '<button class="week-card '+(currentWeek(state.selectedDay)===i?'active':'')+'" data-week="'+i+'"><span class="week-num">Week '+(i+1)+(locked?' · Locked':'')+'</span><strong>'+safeText(w.week)+'</strong><small>'+weekDescriptions[i]+'</small><div class="progress-track"><i style="width:'+(weekDone/7*100)+'%"></i></div><small>'+weekDone+'/7 days complete</small></button>'}).join("");
 $("week-grid").querySelectorAll("[data-week]").forEach(b=>b.addEventListener("click",()=>{const d=Number(b.dataset.week)*7+1;if(d<=unlockedDay()){state.selectedDay=d;save();render();switchView("classroom")}}));
 ensureTrackProgress();const activeWeek=currentWeek(state.selectedDay);$("classroom-title").textContent="Week "+(activeWeek+1)+" · "+curriculum[activeWeek].week;$("unlock-label").textContent="AI through Day "+unlockedTrackDay("ai")+" · Cybersecurity through Day "+unlockedTrackDay("cyber");
@@ -164,13 +180,11 @@ $("save-revision").onclick=()=>{state.notes=state.notes||{};state.notes[d+"-"+st
 $("check-quiz").onclick=()=>{const qs=quizData(d,state.subject);let score=0;qs.forEach((q,i)=>{const selected=$("lesson-container").querySelector('input[name="q'+i+'"]:checked');const fb=$("feedback-"+i);fb.classList.remove("hidden","good","bad");if(selected&&Number(selected.value)===q.correct){score++;fb.classList.add("good");fb.textContent="Correct. "+q.why}else{fb.classList.add("bad");fb.textContent="Not quite. "+q.why}});state.quizPass=state.quizPass||{};state.quizPass[d+"-"+state.subject]=score>=2;save();$("quiz-result").className="feedback "+(score>=2?"good":"bad");$("quiz-result").textContent="Score: "+score+"/3. "+(score>=2?"Subject check passed.":"You need 2/3. Review the lesson and try again.")};
 $("complete-day").onclick=()=>{state.quizPass=state.quizPass||{};if(!state.quizPass[d+"-"+state.subject]){$("quiz-result").className="feedback bad";$("quiz-result").textContent="Pass this subject knowledge check first.";return}ensureTrackProgress();if(!state.trackCompleted[state.subject].includes(d))state.trackCompleted[state.subject].push(d);state.trackCompleted[state.subject].sort((a,b)=>a-b);if(state.trackCompleted.ai.includes(d)&&state.trackCompleted.cyber.includes(d)&&!state.completed.includes(d))state.completed.push(d);state.selectedDay=Math.min(56,Math.max(unlockedTrackDay("ai"),unlockedTrackDay("cyber")));save();render();switchView("classroom")};
 }
-function updateRegistrationButton(){const name=$("student-name").value.trim(),email=$("student-email").value.trim(),validEmail=!email||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),ready=!!name&&validEmail;$("start-btn").disabled=!ready;$("start-btn").textContent=ready?"Start learning →":"Enter your details to begin";$("registration-feedback").textContent=email&&!validEmail?"Enter a valid email address, or leave the email field empty.":"";$("registration-feedback").className="feedback "+(email&&!validEmail?"bad":"")}
-$("student-name").addEventListener("input",updateRegistrationButton);
-$("student-email").addEventListener("input",updateRegistrationButton);
-$("start-btn").onclick=()=>{const name=$("student-name").value.trim(),email=$("student-email").value.trim();if(!name){$("student-name").focus();updateRegistrationButton();return}if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("student-email").focus();updateRegistrationButton();return}state.profile={name,email};state.selectedDay=1;ensureTrackProgress();save();render();switchView("dashboard")};
-$("signout").onclick=()=>{if(confirm("Sign out on this device? Your saved progress will remain here.")){state.profile=null;save();render()}};
-$("nav-dashboard").onclick=()=>switchView("dashboard");$("nav-classroom").onclick=()=>switchView("classroom");
-load();render();updateRegistrationButton();switchView("dashboard");
+function openTrack(subject){state.subject=subject;state.selectedDay=Math.min(56,unlockedTrackDay(subject));save();render();switchView("classroom")}
+function openRevision(){const day=Math.min(56,unlockedDay());switchView("classroom");$("classroom-title").textContent="Day "+day+" · Revision & Reflection";$("unlock-label").textContent="Review both subjects";$("lesson-container").innerHTML=renderRevision(day);$("save-revision").onclick=()=>{state.notes=state.notes||{};state.notes["revision-"+day]=$("revision-notes").value.trim();save();$("revision-feedback").textContent="Recap saved ✓"}}
+$("ai-track-btn").onclick=()=>openTrack("ai");$("cyber-track-btn").onclick=()=>openTrack("cyber");$("revision-btn").onclick=openRevision;
+$("nav-dashboard").onclick=()=>switchView("dashboard");$("nav-classroom").onclick=()=>{render();switchView("classroom")};
+load();ensureTrackProgress();render();switchView("dashboard");
 </script>
 </body>
 </html>
