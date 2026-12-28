@@ -48,6 +48,13 @@ body{overflow:auto}
 .goldie-symbol{display:block;width:100%;height:100%}
 .hero-art{padding:18px;background:radial-gradient(circle at 50% 45%,#33254b55,transparent 60%),#050505}
 .hero-art .goldie-symbol{width:min(72%,230px);height:auto;max-height:220px;filter:drop-shadow(0 12px 26px #0009)}
+.hero-orbit{position:relative;width:min(72%,230px);aspect-ratio:1;display:grid;place-items:center;margin:0 auto 8px}
+.hero-orbit .goldie-symbol{width:78%;position:relative;z-index:1}
+.orbit-ring{position:absolute;inset:5%;border:1px solid #d7ad5570;border-left-color:var(--gold2);border-right-color:#8d6a2b;border-radius:50%;box-shadow:0 0 18px #d7ad5525,inset 0 0 18px #d7ad5515;animation:logo-orbit 7s linear infinite}
+.orbit-ring:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--gold2);box-shadow:0 0 14px var(--gold2);top:8%;left:18%}
+@keyframes logo-orbit{to{transform:rotate(360deg)}}
+.path-card,.choice-card{perspective:1000px;transform-style:preserve-3d;will-change:transform;touch-action:none}
+.path-card:focus-visible,.choice-card:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .learning-paths{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 28px}
 .path-card{display:flex;flex-direction:column;gap:10px;min-height:190px;padding:20px;text-align:left;color:var(--text);background:linear-gradient(145deg,#17191f,#101216);border:1px solid var(--line);border-radius:18px;transition:.2s}
 .path-card:hover{border-color:var(--gold);transform:translateY(-2px)}
@@ -91,7 +98,7 @@ body{overflow:auto}
     <div id="dashboard-view" class="dashboard-view">
     <section class="hero">
       <div><div class="eyebrow">GOLDIE ACADEMY · YOUR LEARNING HOME</div><h1>Learn with purpose. <span>Build real skills.</span></h1><p>A guided 56-day learning journey with two independent paths. Choose AI Mastery or Cybersecurity, then build practical skills one lesson at a time.</p><button id="continue-btn" class="btn primary">Continue learning →</button></div>
-      <div class="hero-art"><svg class="goldie-symbol" viewBox="0 0 512 512" role="img" aria-label="Goldie Academy logo" xmlns="http://www.w3.org/2000/svg"><path fill="#d8b66f" d="M250 20 88 224l125 106 59-74-61-42 44-65z"/><path fill="#a98232" d="m88 224 125 106 46-61-107-52z"/><path fill="#1245df" d="m286 105 147 146-79 69-91-117-45-22z"/><path fill="#5520a4" d="m354 320 79-69-202 239 68-144z"/><path fill="#35156d" d="m354 320-55 26-68 144 115-170z"/><path fill="#050505" d="m255 207 83 75-83 87-86-87z"/><path fill="#57259b" d="m249 238-56 44 56 54z"/><path fill="#07866e" d="m262 238 58 44-58 54z"/></svg><div class="hero-caption">LEARN. BUILD. SECURE.</div></div>
+      <div class="hero-art"><div class="hero-orbit"><span class="orbit-ring" aria-hidden="true"></span><svg class="goldie-symbol" viewBox="0 0 512 512" role="img" aria-label="Goldie Academy logo" xmlns="http://www.w3.org/2000/svg"><path fill="#d8b66f" d="M250 20 88 224l125 106 59-74-61-42 44-65z"/><path fill="#a98232" d="m88 224 125 106 46-61-107-52z"/><path fill="#1245df" d="m286 105 147 146-79 69-91-117-45-22z"/><path fill="#5520a4" d="m354 320 79-69-202 239 68-144z"/><path fill="#35156d" d="m354 320-55 26-68 144 115-170z"/><path fill="#050505" d="m255 207 83 75-83 87-86-87z"/><path fill="#57259b" d="m249 238-56 44 56 54z"/><path fill="#07866e" d="m262 238 58 44-58 54z"/></svg></div><div class="hero-caption">LEARN. BUILD. SECURE.</div></div>
     </section>
     <section class="stats">
       <div class="stat"><strong id="stat-complete">0 / 56</strong><span>Days completed</span></div>
@@ -100,8 +107,8 @@ body{overflow:auto}
       <div class="stat"><strong id="stat-streak">0</strong><span>Lessons completed</span></div>
     </section>
     <section class="learning-paths" aria-label="Choose a learning path">
-      <button class="path-card ai-path" id="ai-track-btn"><span class="path-kicker">PATH 01 · 60 MIN / DAY</span><strong>AI Mastery</strong><span>Learn AI concepts, prompt engineering, tools, agents, automation, APIs, and build an assistant.</span><span class="path-bottom"><b id="ai-progress-label">0 / 56 lessons</b><i class="path-arrow">→</i></span><span class="track-progress"><i id="ai-progress-bar"></i></span></button>
-      <button class="path-card cyber-path" id="cyber-track-btn"><span class="path-kicker">PATH 02 · 60 MIN / DAY</span><strong>Cybersecurity</strong><span>Understand digital safety, networks, cryptography, social engineering, Android security, and ethical testing.</span><span class="path-bottom"><b id="cyber-progress-label">0 / 56 lessons</b><i class="path-arrow">→</i></span><span class="track-progress"><i id="cyber-progress-bar"></i></span></button>
+      <button class="path-card ai-path" id="ai-track-btn" data-rotator><span class="path-kicker">PATH 01 · 60 MIN / DAY</span><strong>AI Mastery</strong><span>Learn AI concepts, prompt engineering, tools, agents, automation, APIs, and build an assistant.</span><span class="path-bottom"><b id="ai-progress-label">0 / 56 lessons</b><i class="path-arrow">→</i></span><span class="track-progress"><i id="ai-progress-bar"></i></span></button>
+      <button class="path-card cyber-path" id="cyber-track-btn" data-rotator><span class="path-kicker">PATH 02 · 60 MIN / DAY</span><strong>Cybersecurity</strong><span>Understand digital safety, networks, cryptography, social engineering, Android security, and ethical testing.</span><span class="path-bottom"><b id="cyber-progress-label">0 / 56 lessons</b><i class="path-arrow">→</i></span><span class="track-progress"><i id="cyber-progress-bar"></i></span></button>
      </section>
     <div class="section-head"><div><div class="eyebrow">THE CURRICULUM</div><h2>Eight weeks. One clear path.</h2></div><span class="muted" id="week-summary">56 lessons · 2 subjects</span></div>
     <div id="week-grid" class="weeks"></div>
@@ -111,9 +118,9 @@ body{overflow:auto}
     <section id="classroom-choice" class="classroom-choice">
       <div class="choice-intro"><div class="eyebrow">CHOOSE YOUR LEARNING PATH</div><h2>What do you want to master?</h2><p>Choose one classroom to begin. Each path has its own lessons and progress.</p></div>
       <div class="choice-grid">
-        <button class="choice-card ai-choice" id="classroom-ai-btn" type="button"><span class="choice-kicker">PATH 01</span><span class="object-stage" data-rotator><span class="object-3d ai-object"><span>AI</span></span></span><strong>AI MASTERY</strong><span>Explore artificial intelligence, prompts, tools, agents, and automation.</span><em>Enter classroom →</em></button>
-        <button class="choice-card cyber-choice" id="classroom-cyber-btn" type="button"><span class="choice-kicker">PATH 02</span><span class="object-stage" data-rotator><span class="object-3d cyber-object"><span>盾</span></span></span><strong>CYBER SECURITY</strong><span>Learn digital protection, networks, cryptography, and ethical security.</span><em>Enter classroom →</em></button>
-      </div><p class="rotation-hint">Drag either 3D object left or right to rotate it (maximum 30°).</p>
+        <button class="choice-card ai-choice" id="classroom-ai-btn" type="button" data-rotator><span class="choice-kicker">PATH 01</span><span class="object-stage"><span class="object-3d ai-object"><span>AI</span></span></span><strong>AI MASTERY</strong><span>Explore artificial intelligence, prompts, tools, agents, and automation.</span><em>Enter classroom →</em></button>
+        <button class="choice-card cyber-choice" id="classroom-cyber-btn" type="button" data-rotator><span class="choice-kicker">PATH 02</span><span class="object-stage"><span class="object-3d cyber-object"><span>盾</span></span></span><strong>CYBER SECURITY</strong><span>Learn digital protection, networks, cryptography, and ethical security.</span><em>Enter classroom →</em></button>
+      </div><p class="rotation-hint">Drag either learning card left or right to rotate the full 3D button (maximum 50°).</p>
     </section>
     <div id="classroom-workspace" class="hidden">
     <div class="dashboard-grid">
@@ -122,7 +129,7 @@ body{overflow:auto}
     </div>
     </div>
     </div>
-    <footer class="footer"><span>© GOLDIE ACADEMY · Learn with purpose.</span><span>Built for focused, practical learning.</span></footer>
+    <footer class="footer"><span>© GOLDIE ACADEMY · Learn with purpose.</span><span>Built for a world beyond limits.</span></footer>
   </div>
 </div>
 </main>
@@ -199,7 +206,7 @@ $("save-revision").onclick=()=>{state.notes=state.notes||{};state.notes[d+"-"+st
 $("check-quiz").onclick=()=>{const qs=quizData(d,state.subject);let score=0;qs.forEach((q,i)=>{const selected=$("lesson-container").querySelector('input[name="q'+i+'"]:checked');const fb=$("feedback-"+i);fb.classList.remove("hidden","good","bad");if(selected&&Number(selected.value)===q.correct){score++;fb.classList.add("good");fb.textContent="Correct. "+q.why}else{fb.classList.add("bad");fb.textContent="Not quite. "+q.why}});state.quizPass=state.quizPass||{};state.quizPass[d+"-"+state.subject]=score>=2;save();$("quiz-result").className="feedback "+(score>=2?"good":"bad");$("quiz-result").textContent="Score: "+score+"/3. "+(score>=2?"Subject check passed.":"You need 2/3. Review the lesson and try again.")};
 $("complete-day").onclick=()=>{state.quizPass=state.quizPass||{};if(!state.quizPass[d+"-"+state.subject]){$("quiz-result").className="feedback bad";$("quiz-result").textContent="Pass this subject knowledge check first.";return}ensureTrackProgress();if(!state.trackCompleted[state.subject].includes(d))state.trackCompleted[state.subject].push(d);state.trackCompleted[state.subject].sort((a,b)=>a-b);if(state.trackCompleted.ai.includes(d)&&state.trackCompleted.cyber.includes(d)&&!state.completed.includes(d))state.completed.push(d);state.selectedDay=Math.min(56,Math.max(unlockedTrackDay("ai"),unlockedTrackDay("cyber")));save();render();switchView("classroom")};
 }
-function setup3DRotation(){document.querySelectorAll("[data-rotator]").forEach(stage=>{const object=stage.querySelector(".object-3d");if(!object)return;let startX=0,startAngle=0,angle=0,dragging=false,moved=false,suppressClick=false,pointerId=null;const clamp=value=>Math.max(-50,Math.min(50,value));stage.style.touchAction="none";stage.addEventListener("pointerdown",event=>{event.preventDefault();dragging=true;moved=false;pointerId=event.pointerId;startX=event.clientX;startAngle=angle;try{stage.setPointerCapture(pointerId)}catch(error){}});stage.addEventListener("pointermove",event=>{if(!dragging||event.pointerId!==pointerId)return;const delta=event.clientX-startX;if(Math.abs(delta)>3)moved=true;angle=clamp(startAngle+delta*0.9);object.style.transform="rotateY("+angle+"deg) rotateX(-8deg)";});const stop=event=>{if(pointerId!==null&&event.pointerId!==pointerId)return;if(moved)suppressClick=true;dragging=false;pointerId=null};stage.addEventListener("pointerup",stop);stage.addEventListener("pointercancel",stop);stage.addEventListener("lostpointercapture",stop);stage.addEventListener("click",event=>{if(suppressClick){event.preventDefault();event.stopPropagation();suppressClick=false}},true)})}
+function setup3DRotation(){document.querySelectorAll("[data-rotator]").forEach(stage=>{let startX=0,startAngle=0,angle=0,dragging=false,moved=false,suppressClick=false,pointerId=null;const clamp=value=>Math.max(-50,Math.min(50,value));stage.style.touchAction="none";stage.style.transformStyle="preserve-3d";stage.addEventListener("pointerdown",event=>{event.preventDefault();dragging=true;moved=false;pointerId=event.pointerId;startX=event.clientX;startAngle=angle;try{stage.setPointerCapture(pointerId)}catch(error){}});stage.addEventListener("pointermove",event=>{if(!dragging||event.pointerId!==pointerId)return;const delta=event.clientX-startX;if(Math.abs(delta)>3)moved=true;angle=clamp(startAngle+delta*0.9);stage.style.transform="perspective(1000px) rotateY("+angle+"deg) rotateX(-4deg)";});const stop=event=>{if(pointerId!==null&&event.pointerId!==pointerId)return;if(moved)suppressClick=true;dragging=false;pointerId=null};stage.addEventListener("pointerup",stop);stage.addEventListener("pointercancel",stop);stage.addEventListener("lostpointercapture",stop);stage.addEventListener("click",event=>{if(suppressClick){event.preventDefault();event.stopPropagation();suppressClick=false}},true)})}
 function openTrack(subject){state.subject=subject;state.selectedDay=Math.min(56,unlockedTrackDay(subject));save();render();$("classroom-choice").classList.add("hidden");$("classroom-workspace").classList.remove("hidden");switchView("classroom")}
 $("ai-track-btn").onclick=()=>openTrack("ai");$("cyber-track-btn").onclick=()=>openTrack("cyber");
 $("classroom-ai-btn").onclick=()=>openTrack("ai");$("classroom-cyber-btn").onclick=()=>openTrack("cyber");
